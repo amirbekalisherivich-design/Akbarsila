@@ -3,6 +3,8 @@
     padding: 0;
     box-sizing: border-box;
     font-family: Arial, Helvetica, sans-serif;
+    scroll-behavior: smooth;
+
 }
 
 body {
@@ -65,6 +67,43 @@ body {
 .name {
     font-size: 40px;
     margin: 5px 0;
+}
+
+.Name1:hover {
+    transition: 0.3s;
+    box-shadow: 0 0 20px #ff6a00;
+    border-color: #ff6a00;
+}
+
+.phone1:hover {
+    transition: 0.3s;
+    box-shadow: 0 0 20px #ff6a00;
+    border-color: #ff6a00;
+}
+
+.gmail1:hover {
+    transition: 0.3s;
+    box-shadow: 0 0 20px #ff6a00;
+    border-color: #ff6a00;
+}
+
+.time1:hover {
+    transition: 0.3s;
+    box-shadow: 0 0 20px #ff6a00;
+    border-color: #ff6a00;
+}
+
+.msg1:hover {
+    transition: 0.3s;
+    box-shadow: 0 0 20px #ff6a00;
+    border-color: #ff6a00;
+}
+
+.msg1 {
+    display: inline-block;
+    margin-top: 30px;
+    width: 1100px;
+    height: 400px;
 }
 
 .job {
@@ -146,22 +185,28 @@ body {
 }
 
 .services-cards {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 30px;
+    overflow: hidden;
+    width: 100%;
+
 }
 
 
-
 .card {
-    height: 275px;
-    background-image: url("photo_2026-03-18_15-36-30.jpg");
-    background-repeat: no-repeat;
-    background-size: 350px 275px;
-    background-color: rgba(255, 255, 255, 0.112);
-    padding: 40px 25px;
+    height: 300px;
     border-radius: 15px;
-    transition: 0.5s;
+    min-width: 500px;
+    background: orange;
+    transition: 0.2s;
+}
+
+@keyframes scroll {
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(-50%);
+    }
 }
 
 .card:hover {
@@ -206,6 +251,18 @@ body {
 
 }
 
+.card img {
+    object-fit: cover;
+    width: 100%;
+    height: 100%;
+    border-radius: 15px;
+}
+
+a {
+    color: #FD6F00;
+    margin-bottom: 15px;
+}
+
 .doni {
     width: 400px;
     height: 400px;
@@ -216,6 +273,8 @@ body {
     background-size: 310px;
     background-repeat: no-repeat;
     background-position: center;
+    overflow: hidden;
+    position: relative;
 }
 
 .about_h2 {
@@ -273,19 +332,40 @@ a {
 
 .contact_title {
     text-align: center;
+    width: 200px;
     font-size: 36px;
     margin-bottom: 10px;
+    transition: 0.2s;
+}
+
+.services_track {
+    background-color: lightgrey;
+    display: flex;
+    gap: 50px;
+    width: max-content;
+    animation: scroll 10s linear infinite;
+}
+
+
+.h2_div {
+    display: flex;
+    justify-content: center;
+}
+
+.contact_title:hover {
+    color: rgb(255, 47, 0);
 }
 
 .contact_sub {
     text-align: center;
-    color: #888;
-    margin-bottom: 60px;
+    color: #cfbbbb;
 }
 
 .contact_form {
     display: flex;
+    text-align: center;
     gap: 30px;
+    margin-top: 30px;
 }
 
 .form_left,
@@ -319,7 +399,8 @@ textarea {
 
 .send_btn_box {
     display: flex;
-    justify-content: flex-end;
+    justify-content: center;
+    flex-wrap: wrap;
     margin-top: 20px;
 }
 
@@ -330,7 +411,10 @@ textarea {
     padding: 10px 35px;
     border-radius: 6px;
     cursor: pointer;
+    width: 150px;
+    height: 75px;
     transition: 0.3s;
+    font-size: 20px;
 }
 
 .send_btn:hover {
@@ -401,4 +485,11 @@ hr {
 .copy {
     font-size: 14px;
     color: #666;
+}
+
+.doni_img {
+    width: 100%;
+    height: auto;
+    position: absolute;
+    object-fit: cover;
 }
